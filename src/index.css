@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --color-primary: #022f60;
+  --color-accent: #0056b3;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-primary antialiased overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#022f60] via-[#0056b3] to-[#022f60];
+    background-size: 200% auto;
+    animation: text-shine 3s linear infinite;
+  }
+  .text-gradient-light {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#4facfe] via-[#00f2fe] to-[#4facfe];
+    background-size: 200% auto;
+    animation: text-shine 3s linear infinite;
+  }
+  .bg-mesh {
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(210, 100%, 95%, 1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(200, 100%, 98%, 1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(190, 100%, 95%, 1) 0, transparent 50%);
+  }
+  .text-highlight-blue {
+    @apply text-[#0056b3] drop-shadow-[0_0_10px_rgba(0,86,179,0.3)] font-black;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes text-shine {
+  from { background-position: 0% center; }
+  to { background-position: 200% center; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0% { transform: translateX(0) translateZ(0) scaleY(1); }
+  50% { transform: translateX(-25%) translateZ(0) scaleY(0.8); }
+  100% { transform: translateX(-50%) translateZ(0) scaleY(1); }
+}
+
+.wave-bg {
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
